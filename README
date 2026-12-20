@@ -24,7 +24,10 @@ At the moment, changes are tested to build against Ubuntu 26.04 kernel
 releases starting with 7.0 and a Xeon W3690 in a Dell Precision T3500.
 I see no reason why this wont work on newer hardware, as long as it has
 the POPCNT instruction.  This is also the same absolute cutoff as modern,
-unsupported windows 11
+unsupported windows 11.
+
+I am also very new to this, so if you run into issue there is a good chance
+I won't be very much help.
 
 This repository is provided "as is" with no guarantees. Use the contents on
 your own risk.
