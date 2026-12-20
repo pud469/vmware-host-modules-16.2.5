@@ -15,22 +15,14 @@ of the same version, one can use either.
 ----------------------------
 
 First method (build and install):
-
-  wget https://github.com/mkubecek/vmware-host-modules/archive/workstation-17.0.0.tar.gz
-  tar -xzf workstation-17.0.0.tar.gz
-  cd vmware-host-modules-workstation-17.0.0
+  decompress
+  cd vmware-host-modules-16.2.5
   make
   make install
 
-Last command must be executed with root privileges (first four shouldn't).
-Based on your VMware product, replace "17.0.0" with your installed version.
-
-
 Second method (replace original tarballs):
 
-  wget https://github.com/mkubecek/vmware-host-modules/archive/workstation-17.0.0.tar.gz
-  tar -xzf workstation-17.0.0.tar.gz
-  cd vmware-host-modules-workstation-17.0.0
+  cd vmware-host-modules-workstation-16.2.5
   tar -cf vmmon.tar vmmon-only
   tar -cf vmnet.tar vmnet-only
   cp -v vmmon.tar vmnet.tar /usr/lib/vmware/modules/source/
@@ -46,29 +38,14 @@ Using git is preferrable as it allows an easy switch to sources for
 different product/version or update for newer kernel version. Without git,
 you can only download one particular source snapshot.
 
-First, clone the repository from GitHub either using HTTPS
+First, clone the repository from GitHub using HTTPS
 
-  git clone https://github.com/mkubecek/vmware-host-modules.git
+  git clone https://github.com/pud469/vmware-host-modules-16.2.5.git
 
-or using SSH
+  git checkout master
 
-  git clone git@github.com:mkubecek/vmware-host-modules.git
-
-Using SSH is preferrable if you already have an account on GitHub, use
-HTTPS if you don't.
-
-Branch "master" cannot be used to build modules, it contains only common
-files so that changes in them can be merged into all other branches easily.
-To get actual sources, checkout a "real" branch, e.g.
-
-  git checkout workstation-17.0.0
-
-Branch name consists of "workstation" followed with a dash and version
-number ("17.0.0" here). Always use correct product version, the modules
-check if internal source version matches installed product and refuse to
-load otherwise. When unsure, the version of currently installed Workstation
-or Player can be found in /etc/vmware/config on line starting with
-"product.version".
+Use master branch for now, new branches will be designed for new
+kernel builds.
 
 To pull out updated branch (if there are new commits), run "git pull", to
 switch to a new branch run "git fetch" and "git checkout ...".
@@ -77,22 +54,12 @@ switch to a new branch run "git fetch" and "git checkout ...".
 1b. Retrieve the source - without git
 -------------------------------------
 
-GitHub allows to download a particular snapshot (branch or tag) directly
-without git:
-
-  wget https://github.com/mkubecek/vmware-host-modules/archive/workstation-17.0.0.tar.gz
-
-where "workstation" and "17.0.0" have the same meaning as in section 1a.
 Any other tool can be used to retrieve the URL, of course. It's also
 possible to download directly from the web interface, switch to the branch
 you are interested in, click the "Clone or download" button and then
 "Download ZIP".
 
 Unpack the downloaded archive
-
-  tar -xzf workstation-17.0.0.tar.gz
-
-or
 
   unzip vmware-host-modules-workstation-17.0.0.zip
 
@@ -104,14 +71,7 @@ depending on archive type. Then change to the resulting directory.
 
 To build modules against currently running kernel, just run "make" in top
 level directory. It creates two module files vmmon-only/vmmon.ko and
-vmnet-only/vmnet.ko (unstripped). To build against a different kernel, set
-variable VM_UNAME, e.g.
-
-  make VM_UNAME='4.14.15-5-default'
-
-As name suggests, this variable should be set to what "uname -r" would show
-when that kernel is booted (it's the same as name of the subdirectory under
-/lib/modules with modules of that kernel).
+vmnet-only/vmnet.ko (unstripped). 
 
 To install built modules for currently running kernel, run "make install".
 This command needs to be run as user with permissions to write into the
@@ -187,17 +147,5 @@ requires updated version of the patches.
 3. Final notes
 --------------
 
-Always make sure that you are using a branch matching the Workstation or
-Player version you are running. VMware software may refuse to start if
-module intended for different version is loaded. And unless you have
-a reason not to, use current head of that branch; even if the module
-builds, there may still be later fixes which may be important.
-
-In some web forums, one can comments suggesting to rip out one patched file
-and use it as replacement for the corresponding file with VMware tarballs.
-Please don't do this - and if you do, don't complain if something doesn't
-work. A commit fixing some problem is meant to be used as a whole; picking
-just changes in one file can lead to rather unpredictable results. While
-picking just one commit (or some of the commits) in a branch is perfectly
-fine (you should still know what are you doing and why), picking just one
-patched file rarely makes sense.
+This is only for VMWare Workstation 16.2.5, and does not support any other
+release.  
